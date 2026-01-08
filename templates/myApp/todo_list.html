@@ -1,0 +1,139 @@
+{% extends 'myApp/base.html' %}
+
+{% block title %}To-Do List{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== To-Do List Page ===== */
+
+.todo-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Individual task card */
+.todo-item {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: .3s;
+    color: white;
+    position: relative;
+}
+
+/* Hover lift effect */
+.todo-item:hover {
+    transform: translateY(-4px);
+}
+
+/* Title */
+.todo-item h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+/* Description text */
+.todo-item p {
+    margin-bottom: 6px;
+}
+
+/* Completed task style */
+.todo-item.completed {
+    background: rgba(0, 255, 120, 0.18);
+}
+
+.todo-item.completed h3 {
+    text-decoration: line-through;
+    opacity: .7;
+}
+
+/* Actions row */
+.actions {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Buttons shared style */
+.btn {
+    padding: 6px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+/* Edit */
+.btn-secondary {
+    background: #ffd166;
+}
+
+/* Delete */
+.btn-danger {
+    background: #ef476f;
+    color: white;
+}
+
+/* Mark complete */
+.btn-success {
+    background: #06d6a0;
+    color: black;
+}
+
+/* Mark incomplete */
+.btn-warning {
+    background: #ffa600;
+}
+
+/* Hover animations */
+.actions .btn:hover {
+    transform: translateY(-2px);
+    opacity: .9;
+}
+
+/* Created date text */
+small {
+    opacity: .8;
+}
+
+/* Empty state */
+.todo-list + p,
+.todo-list p {
+    color: white;
+}
+
+</style>
+    <div class="todo-list">
+        {% if todos %}
+            {% for todo in todos %}
+                <div class="todo-item {% if todo.completed %}completed{% endif %}">
+                    <h3>{{ todo.title }}</h3>
+                    {% if todo.description %}
+                        <p>{{ todo.description }}</p>
+                    {% endif %}
+                    <p><small>Created: {{ todo.created_at|date:"M d, Y H:i" }}</small></p>
+                    <div class="actions">
+                        <a href="{% url 'todo_update' todo.pk %}" class="btn btn-secondary">Edit</a>
+                        <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-danger">Delete</a>
+                        <form method="post" action="{% url 'todo_toggle' todo.pk %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn {% if todo.completed %}btn-warning{% else %}btn-success{% endif %}">
+                                {% if todo.completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No tasks yet. <a href="{% url 'todo_create' %}">Create one!</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

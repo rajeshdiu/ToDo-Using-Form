@@ -1,0 +1,82 @@
+{% extends 'myApp/base.html' %}
+
+{% block title %}Delete Task{% endblock %}
+
+{% block content %}
+<style>
+    /* Delete Container Stylish Box */
+.delete-container {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    color: white;
+}
+
+/* Heading style */
+.delete-container h2 {
+    color: #ffb3b3;
+    margin-bottom: 10px;
+}
+
+/* Warning text */
+.delete-container p {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+/* Danger button */
+.btn-danger {
+    background: #ff4b5c;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-danger:hover {
+    background: #d90429;
+    transform: translateY(-1px);
+}
+
+/* Cancel button */
+.delete-container .btn {
+    margin-left: 8px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Form layout */
+.delete-container form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Dialog animation */
+.delete-container {
+    animation: pop .35s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+</style>
+    <div class="delete-container">
+        <h2>Delete Task</h2>
+        <p>Are you sure you want to delete the task "<strong>{{ todo.title }}</strong>"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'todo_list' %}" class="btn">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

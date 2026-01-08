@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}To-Do List{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* --- Global style --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4124ff, #ff5f6d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Main container --- */
+.container {
+    width: 95%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 25px;
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Header section --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* --- Navigation buttons --- */
+.btn {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 500;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: .3s;
+    backdrop-filter: blur(6px);
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.25);
+}
+
+.btn-primary {
+    background: #00e1ff;
+    border-color: transparent;
+    color: black;
+}
+
+.btn-primary:hover {
+    background: #00a9c7;
+}
+
+/* --- Main content area --- */
+main {
+    margin-top: 10px;
+    color: white;
+}
+
+/* Card style for lists or forms */
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>To-Do List</h1>
+            <nav>
+                <a href="{% url 'todo_list' %}" class="btn">Home</a>
+                <a href="{% url 'todo_create' %}" class="btn btn-primary">Add Task</a>
+            </nav>
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
